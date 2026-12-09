@@ -1,6 +1,6 @@
 # Guia de Execução (Running)
 
-Este guia detalha como executar o sistema GDASH em ambientes Linux e Windows.
+Este guia detalha como executar o Solar Weather Monitor em ambientes Linux e Windows.
 
 ## Pré-requisitos
 

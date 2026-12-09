@@ -2,7 +2,7 @@
 
 ## Visão Geral
 
-O GDASH é composto por quatro microsserviços principais, orquestrados via Docker Compose. A arquitetura privilegia o desacoplamento, escalabilidade e robustez.
+O Solar Weather Monitor é composto por quatro microsserviços principais, orquestrados via Docker Compose. A arquitetura privilegia o desacoplamento, escalabilidade e robustez.
 
 ## Componentes
 

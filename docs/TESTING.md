@@ -31,7 +31,7 @@ go test ./...
 
 ### Collector (Python)
 ```bash
-cd colletor-python
+cd collector-python
 pytest
 ```
 

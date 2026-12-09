@@ -1,6 +1,6 @@
-# GDASH - Sistema de Monitoramento Climático e Energia Solar
+# Solar Weather Monitor — Documentação
 
-Bem-vindo à documentação oficial do **GDASH**. Este projeto é uma solução *Full Stack* robusta para monitoramento de condições climáticas e estimativa de geração de energia fotovoltaica, utilizando uma arquitetura de microsserviços moderna, orientada a eventos e containerizada.
+Bem-vindo à documentação oficial do **Solar Weather Monitor**. Este projeto é uma solução *Full Stack* robusta para monitoramento de condições climáticas e estimativa de geração de energia fotovoltaica, utilizando uma arquitetura de microsserviços moderna, orientada a eventos e containerizada.
 
 ---
 
@@ -18,7 +18,7 @@ Bem-vindo à documentação oficial do **GDASH**. Este projeto é uma solução 
 
 ## 🔭 Sobre o Projeto
 
-O GDASH foi desenvolvido para resolver o desafio de integrar múltiplas fontes de dados, processamento assíncrono e visualização em tempo real. O sistema coleta dados meteorológicos, processa-os para gerar métricas de eficiência solar (como irradiância e *derating*) e apresenta tudo em um Dashboard interativo com insights gerados por Inteligência Artificial.
+O Solar Weather Monitor foi desenvolvido para integrar múltiplas fontes de dados, processamento assíncrono e visualização em tempo real. O sistema coleta dados meteorológicos, processa-os para gerar métricas de eficiência solar (como irradiância e *derating*) e apresenta tudo em um Dashboard interativo com insights gerados por Inteligência Artificial.
 
 ---
 
@@ -137,7 +137,7 @@ graph LR
 ```
 /
 ├── api-nest/           # Backend API (NestJS)
-├── colletor-python/    # Serviço de Coleta (Python)
+├── collector-python/    # Serviço de Coleta (Python)
 ├── worker-go/          # Worker de Processamento (Go)
 ├── frontend-react/     # Dashboard Web (React/Vite)
 ├── docs/               # Documentação do Projeto
