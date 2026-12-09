@@ -3,8 +3,8 @@ package unit
 import (
 	"testing"
 	"time"
-	"github.com/gdash/worker-go/application/services"
-	"github.com/gdash/worker-go/domain/entities"
+	"github.com/wilkernel/solar-weather-monitor/worker-go/application/services"
+	"github.com/wilkernel/solar-weather-monitor/worker-go/domain/entities"
 )
 
 func TestCalculateEstimatedIrradiance(t *testing.T) {

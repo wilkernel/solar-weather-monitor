@@ -1,4 +1,4 @@
-# API NestJS - GDASH Challenge
+# API NestJS - Solar Weather Monitor
 
 API NestJS responsável por receber dados climáticos do Worker Go, armazenar no MongoDB, expor endpoints REST com paginação, exportação CSV/XLSX, autenticação JWT e CRUD de usuários.
 
@@ -75,7 +75,7 @@ api-nest/
 
 ```env
 # MongoDB
-MONGO_URL=mongodb://root:root@mongodb:27017/gdash?authSource=admin
+MONGO_URL=mongodb://root:root@mongodb:27017/solar_monitor?authSource=admin
 
 # JWT
 JWT_SECRET=changeme

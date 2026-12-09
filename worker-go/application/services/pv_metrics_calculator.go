@@ -3,7 +3,7 @@ package services
 import (
 	"math"
 	"time"
-	"github.com/gdash/worker-go/domain/entities"
+	"github.com/wilkernel/solar-weather-monitor/worker-go/domain/entities"
 	"github.com/google/uuid"
 )
 

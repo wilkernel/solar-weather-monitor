@@ -7,7 +7,7 @@ RED='\033[0;31m'
 NC='\033[0m'
 
 echo -e "${BLUE}===============================================${NC}"
-echo -e "${BLUE}   INICIALIZANDO SISTEMA GDASH COMPLETO   ${NC}"
+echo -e "${BLUE}   INICIALIZANDO SOLAR WEATHER MONITOR   ${NC}"
 echo -e "${BLUE}===============================================${NC}"
 echo ""
 

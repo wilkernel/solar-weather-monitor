@@ -21,7 +21,7 @@ export default function Layout({ children }: LayoutProps) {
       <header className="border-b">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link to="/dashboard" className="text-xl font-bold text-primary">
-            GDASH
+            Solar Monitor
           </Link>
           <nav className="flex items-center gap-4">
             <Link to="/dashboard" className="text-sm hover:text-primary">

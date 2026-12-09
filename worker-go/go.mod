@@ -1,4 +1,4 @@
-module github.com/gdash/worker-go
+module github.com/wilkernel/solar-weather-monitor/worker-go
 
 go 1.21
 

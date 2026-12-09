@@ -1,4 +1,11 @@
-# GDASH - Sistema de Monitoramento Climático e Análise de Energia Solar
+# Solar Weather Monitor
+
+[![CI](https://github.com/wilkernel/solar-weather-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/wilkernel/solar-weather-monitor/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Monitoramento climático em tempo real e análise de eficiência de energia solar fotovoltaica, em microsserviços orientados a eventos (Python, Go, NestJS e React).
+
+> Nasceu como solução de um desafio técnico em 2025 e segue evoluindo como projeto independente.
 
 ## 📋 Índice
 
@@ -7,7 +14,7 @@
 3. [Arquitetura do Sistema](#3-arquitetura-do-sistema)
 4. [Modelagem UML](#4-modelagem-uml)
 5. [MER / Modelo de Dados](#5-mer--modelo-de-dados)
-6. [Pipeline CI/CD](#6-pipeline-cicd)
+6. [Integração Contínua](#6-integração-contínua)
 7. [Guia de Execução do Projeto](#7-guia-de-execução-do-projeto)
 8. [Documentação da API](#8-documentação-da-api)
 9. [Guia de Desenvolvimento](#9-guia-de-desenvolvimento)
@@ -18,7 +25,7 @@
 
 ### 1.1 Descrição
 
-O **GDASH** (Dashboard Coronel Fabriciano) é uma solução completa de monitoramento climático em tempo real e análise de eficiência de energia solar fotovoltaica. O sistema integra múltiplas tecnologias em uma arquitetura de microsserviços moderna, orientada a eventos e totalmente containerizada.
+O **Solar Weather Monitor** é uma solução completa de monitoramento climático em tempo real e análise de eficiência de energia solar fotovoltaica. O sistema integra múltiplas tecnologias em uma arquitetura de microsserviços moderna, orientada a eventos e totalmente containerizada.
 
 ### 🚀 Guia de Execução Rápida
 
@@ -32,8 +39,8 @@ O **GDASH** (Dashboard Coronel Fabriciano) é uma solução completa de monitora
 
 **Passo 1: Clonar o Repositório**
 ```bash
-git clone <repository-url>
-cd desafio-gdash-2025-02
+git clone https://github.com/wilkernel/solar-weather-monitor.git
+cd solar-weather-monitor
 ```
 
 **Passo 2: Configurar Variáveis de Ambiente**
@@ -278,7 +285,7 @@ Todos os serviços seguem os princípios de **Clean Architecture**, garantindo:
 
 ```mermaid
 graph TB
-    subgraph "Sistema GDASH"
+    subgraph "Solar Weather Monitor"
         subgraph "Usuários"
             USER[Usuário Final]
         end
@@ -472,7 +479,7 @@ graph LR
 
 ```mermaid
 graph TB
-    subgraph "Docker Network: gdash-network"
+    subgraph "Docker Network: solar-monitor-network"
         subgraph "Frontend Service"
             FE_CONTAINER[Frontend Container<br/>Port: 5173]
         end
@@ -826,161 +833,19 @@ Cache de insights gerados pela IA com TTL de 1 hora.
 
 ---
 
-## 6. Pipeline CI/CD
+## 6. Integração Contínua
 
-### 6.1 Diagrama de Pipeline CI/CD Sugerido
+Cada push e pull request roda o workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml), com um job por serviço:
 
-```mermaid
-graph LR
-    subgraph "GitHub Repository"
-        CODE[Código Fonte]
-    end
-    
-    subgraph "CI Pipeline - GitHub Actions"
-        TRIGGER[Push/PR]
-        LINT[Lint & Format Check]
-        TEST_UNIT[Testes Unitários]
-        TEST_INTEG[Testes de Integração]
-        BUILD[Build Docker Images]
-        SECURITY[Security Scan]
-    end
-    
-    subgraph "CD Pipeline"
-        TAG[Tag Version]
-        PUSH_REGISTRY[Push to Registry]
-        DEPLOY_DEV[Deploy Dev]
-        DEPLOY_STAGE[Deploy Stage]
-        DEPLOY_PROD[Deploy Prod]
-    end
-    
-    subgraph "Environments"
-        DEV[Development]
-        STAGE[Staging]
-        PROD[Production]
-    end
-    
-    CODE --> TRIGGER
-    TRIGGER --> LINT
-    LINT --> TEST_UNIT
-    TEST_UNIT --> TEST_INTEG
-    TEST_INTEG --> BUILD
-    BUILD --> SECURITY
-    SECURITY --> TAG
-    TAG --> PUSH_REGISTRY
-    PUSH_REGISTRY --> DEPLOY_DEV
-    DEPLOY_DEV --> DEV
-    DEPLOY_DEV --> DEPLOY_STAGE
-    DEPLOY_STAGE --> STAGE
-    DEPLOY_STAGE --> DEPLOY_PROD
-    DEPLOY_PROD --> PROD
-```
+| Job | O que valida |
+|-----|--------------|
+| **Collector (Python)** | `pytest` com cobertura (testes de integração ficam de fora: exigem Kafka) |
+| **Worker (Go)** | `go vet` e `go test -cover` |
+| **API (NestJS)** | build TypeScript e testes Jest com cobertura |
+| **Frontend (React)** | testes Vitest e build de produção |
+| **Docker images** | `docker compose build` de todos os serviços, depois que os testes passam |
 
-### 6.2 Pipeline GitHub Actions Sugerido
-
-**Arquivo: `.github/workflows/ci-cd.yml`** (Sugerido)
-
-```yaml
-name: CI/CD Pipeline
-
-on:
-  push:
-    branches: [ main, develop ]
-  pull_request:
-    branches: [ main, develop ]
-
-jobs:
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '20'
-      - name: Lint API
-        run: |
-          cd api-nest
-          npm ci
-          npm run lint
-      - name: Lint Frontend
-        run: |
-          cd frontend-react
-          npm ci
-          npm run lint
-
-  test-api:
-    runs-on: ubuntu-latest
-    services:
-      mongodb:
-        image: mongo:5
-        ports:
-          - 27017:27017
-    steps:
-      - uses: actions/checkout@v3
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '20'
-      - name: Test API
-        run: |
-          cd api-nest
-          npm ci
-          npm test
-
-  test-python:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Setup Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.11'
-      - name: Test Collector
-        run: |
-          cd colletor-python
-          pip install -r requirements.txt
-          pytest
-
-  test-go:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Setup Go
-        uses: actions/setup-go@v4
-        with:
-          go-version: '1.21'
-      - name: Test Worker
-        run: |
-          cd worker-go
-          go test ./...
-
-  build:
-    needs: [lint, test-api, test-python, test-go]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Build Docker Images
-        run: |
-          docker-compose build
-
-  deploy:
-    needs: build
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy to Production
-        run: |
-          echo "Deploy to production"
-          # Adicionar comandos de deploy aqui
-```
-
-### 6.3 Ambientes
-
-| Ambiente | Descrição | URL Base |
-|----------|-----------|----------|
-| **Development** | Ambiente local com Docker Compose | `http://localhost:5173` |
-| **Staging** | Ambiente de testes pré-produção | `https://staging.gdash.io` (sugerido) |
-| **Production** | Ambiente de produção | `https://gdash.io` (sugerido) |
+O deploy ainda não é automatizado.
 
 ---
 
@@ -1004,8 +869,8 @@ jobs:
 
 #### Passo 1: Clonar o Repositório
 ```bash
-git clone <repository-url>
-cd desafio-gdash-2025-02
+git clone https://github.com/wilkernel/solar-weather-monitor.git
+cd solar-weather-monitor
 ```
 
 #### Passo 2: Configurar Variáveis de Ambiente
@@ -1057,7 +922,7 @@ npm run dev
 
 #### Collector Python
 ```bash
-cd colletor-python
+cd collector-python
 python -m venv venv
 source venv/bin/activate  # Linux/Mac
 # ou
@@ -1079,7 +944,7 @@ go run cmd/worker/main.go
 
 ```env
 # Infrastructure
-MONGO_URL=mongodb://root:root@mongodb:27017/gdash?authSource=admin
+MONGO_URL=mongodb://root:root@mongodb:27017/solar_monitor?authSource=admin
 KAFKA_BOOTSTRAP_SERVERS=kafka:9093
 ZOOKEEPER_CLIENT_PORT=2181
 ZOOKEEPER_TICK_TIME=2000
@@ -1099,7 +964,7 @@ LOG_LEVEL=INFO
 
 # Worker
 KAFKA_TOPIC_PROCESSED=ana.processed.readings
-KAFKA_GROUP_ID=gdash-worker-group
+KAFKA_GROUP_ID=solar-monitor-worker-group
 API_URL=http://api:3000
 API_TIMEOUT_SECONDS=10
 API_MAX_RETRIES=3
@@ -1114,7 +979,7 @@ VITE_API_URL=http://localhost:3000/api/v1
 ### 7.5 Estrutura de Diretórios
 
 ```
-desafio-gdash-2025-02/
+solar-weather-monitor/
 ├── api-nest/                      # API NestJS
 │   ├── src/
 │   │   ├── domain/                # Entidades e interfaces
@@ -1152,7 +1017,7 @@ desafio-gdash-2025-02/
 │   ├── package.json
 │   └── tsconfig.json
 │
-├── colletor-python/             # Collector Python
+├── collector-python/             # Collector Python
 │   ├── src/
 │   │   ├── domain/             # Entidades
 │   │   │   ├── entities/      # WeatherReading
@@ -1215,7 +1080,6 @@ desafio-gdash-2025-02/
 │   ├── ARCHITECTURE.md    # Arquitetura detalhada
 │   ├── RUNNING.md        # Guia de execução
 │   ├── TESTING.md        # Guia de testes
-│   └── ARCHIVE/          # Histórico
 │
 ├── docker-compose.yml     # Orquestração
 ├── env.example           # Template de variáveis
@@ -1511,7 +1375,7 @@ npm run test:cov  # Com cobertura
 
 #### Collector Python
 ```bash
-cd colletor-python
+cd collector-python
 pytest
 pytest --cov  # Com cobertura
 ```
@@ -1531,9 +1395,9 @@ npm test
 
 ---
 
-##  Licença
+## Licença
 
-Este projeto foi desenvolvido exclusivamente para fins de avaliação técnica do processo seletivo GDASH 2025/02.
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE).
 
 ---
 
@@ -1543,7 +1407,7 @@ Este projeto foi desenvolvido exclusivamente para fins de avaliação técnica d
 
 ---
 
-##  Documentação Adicional
+## Documentação Adicional
 
 Para informações detalhadas sobre aspectos específicos do projeto, consulte:
 

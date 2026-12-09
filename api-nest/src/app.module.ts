@@ -15,7 +15,7 @@ import { AppController } from './presentation/controllers/app.controller';
     ConfigModule.forRoot({
       isGlobal: true,
     }),
-    MongooseModule.forRoot(process.env.MONGO_URL || 'mongodb://root:root@mongodb:27017/gdash?authSource=admin'),
+    MongooseModule.forRoot(process.env.MONGO_URL || 'mongodb://root:root@mongodb:27017/solar_monitor?authSource=admin'),
     WeatherModule,
     AuthModule,
     UsersModule,

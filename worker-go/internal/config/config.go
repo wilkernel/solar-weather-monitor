@@ -45,7 +45,7 @@ func Load() *Config {
 		KafkaBootstrapServers: getEnv("KAFKA_BOOTSTRAP_SERVERS", "kafka:9093"),
 		KafkaTopicRaw:         getEnv("KAFKA_TOPIC_RAW", "ana.raw.readings"),
 		KafkaTopicProcessed:   getEnv("KAFKA_TOPIC_PROCESSED", "ana.processed.readings"),
-		KafkaGroupID:          getEnv("KAFKA_GROUP_ID", "gdash-worker-group"),
+		KafkaGroupID:          getEnv("KAFKA_GROUP_ID", "solar-monitor-worker-group"),
 		APIURL:                getEnv("API_URL", "http://api:3000"),
 		APITimeout:            time.Duration(apiTimeoutSeconds) * time.Second,
 		APIMaxRetries:         apiMaxRetries,

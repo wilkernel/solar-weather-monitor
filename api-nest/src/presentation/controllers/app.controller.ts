@@ -7,7 +7,7 @@ export class AppController {
   @Public()
   getRoot() {
     return {
-      name: 'GDASH API',
+      name: 'Solar Weather Monitor API',
       version: '1.0.0',
       description: 'API para sistema de monitoramento climático e energia solar',
       endpoints: {

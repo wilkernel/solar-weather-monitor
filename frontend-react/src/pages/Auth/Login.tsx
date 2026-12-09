@@ -34,7 +34,7 @@ export default function Login() {
       <NetworkBackground />
       <Card className="w-full max-w-md relative z-10 bg-card/95 backdrop-blur-sm shadow-xl">
         <CardHeader>
-          <CardTitle>Login - GDASH</CardTitle>
+          <CardTitle>Login - Solar Monitor</CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">

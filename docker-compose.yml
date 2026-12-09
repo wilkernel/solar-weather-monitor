@@ -1,18 +1,18 @@
 services:
   zookeeper:
     image: confluentinc/cp-zookeeper:7.5.0
-    container_name: gdash-zookeeper
+    container_name: solar-monitor-zookeeper
     environment:
       ZOOKEEPER_CLIENT_PORT: ${ZOOKEEPER_CLIENT_PORT}
       ZOOKEEPER_TICK_TIME: ${ZOOKEEPER_TICK_TIME}
     ports:
       - "2181:2181"
     networks:
-      - gdash-network
+      - solar-monitor-network
 
   kafka:
     image: confluentinc/cp-kafka:7.5.0
-    container_name: gdash-kafka
+    container_name: solar-monitor-kafka
     depends_on:
       - zookeeper
     ports:
@@ -27,11 +27,11 @@ services:
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
     networks:
-      - gdash-network
+      - solar-monitor-network
 
   mongodb:
     image: mongo:5
-    container_name: gdash-mongodb
+    container_name: solar-monitor-mongodb
     ports:
       - "27017:27017"
     environment:
@@ -40,20 +40,20 @@ services:
     volumes:
       - mongo_data_v5:/data/db
     networks:
-      - gdash-network
+      - solar-monitor-network
 
   rabbitmq:
     image: rabbitmq:3-management
-    container_name: gdash-rabbitmq
+    container_name: solar-monitor-rabbitmq
     ports:
       - "15672:15672"
       - "5672:5672"
     networks:
-      - gdash-network
+      - solar-monitor-network
 
   collector:
-    build: ./colletor-python
-    container_name: gdash-collector
+    build: ./collector-python
+    container_name: solar-monitor-collector
     environment:
       - KAFKA_BOOTSTRAP_SERVERS=${KAFKA_BOOTSTRAP_SERVERS}
       - LATITUDE=${LATITUDE}
@@ -68,13 +68,13 @@ services:
     depends_on:
       - kafka
     networks:
-      - gdash-network
+      - solar-monitor-network
     ports:
       - "8080:8080"
 
   worker:
     build: ./worker-go
-    container_name: gdash-worker
+    container_name: solar-monitor-worker
     environment:
       - KAFKA_BOOTSTRAP_SERVERS=${KAFKA_BOOTSTRAP_SERVERS}
       - KAFKA_TOPIC_RAW=${KAFKA_TOPIC_RAW}
@@ -93,13 +93,13 @@ services:
       - kafka
       - api
     networks:
-      - gdash-network
+      - solar-monitor-network
     ports:
       - "8081:8081"
 
   api:
     build: ./api-nest
-    container_name: gdash-api
+    container_name: solar-monitor-api
     environment:
       - MONGO_URL=${MONGO_URL}
       - JWT_SECRET=${JWT_SECRET}
@@ -107,7 +107,7 @@ services:
     depends_on:
       - mongodb
     networks:
-      - gdash-network
+      - solar-monitor-network
     ports:
       - "3000:3000"
 
@@ -116,16 +116,16 @@ services:
       context: ./frontend-react
       args:
         - VITE_API_URL=${VITE_API_URL}
-    container_name: gdash-frontend
+    container_name: solar-monitor-frontend
     depends_on:
       - api
     networks:
-      - gdash-network
+      - solar-monitor-network
     ports:
       - "5173:80"
 
 networks:
-  gdash-network:
+  solar-monitor-network:
     driver: bridge
 
 volumes:

@@ -1,4 +1,4 @@
-# Frontend React - GDASH Challenge
+# Frontend React - Solar Weather Monitor
 
 Frontend desenvolvido com React + Vite + TypeScript, Tailwind CSS e componentes reutilizáveis.
 
@@ -149,13 +149,13 @@ describe('Login', () => {
 ### Build
 
 ```bash
-docker build -t gdash-frontend .
+docker build -t solar-monitor-frontend .
 ```
 
 ### Run
 
 ```bash
-docker run -p 5173:80 gdash-frontend
+docker run -p 5173:80 solar-monitor-frontend
 ```
 
 ## 📝 Scripts Disponíveis

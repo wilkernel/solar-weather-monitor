@@ -2,7 +2,7 @@ package unit
 
 import (
 	"testing"
-	"github.com/gdash/worker-go/application/services"
+	"github.com/wilkernel/solar-weather-monitor/worker-go/application/services"
 )
 
 func TestValidateRawMessage(t *testing.T) {

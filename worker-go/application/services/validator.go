@@ -3,7 +3,7 @@ package services
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/gdash/worker-go/domain/entities"
+	"github.com/wilkernel/solar-weather-monitor/worker-go/domain/entities"
 )
 
 // Validator valida mensagens raw recebidas do Kafka

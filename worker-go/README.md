@@ -1,4 +1,4 @@
-# Worker Go - GDASH Challenge
+# Worker Go - Solar Weather Monitor
 
 Serviço em Go responsável por consumir mensagens do Kafka topic `ana.raw.readings`, processar dados climáticos, calcular métricas de energia solar (PV), e publicar mensagens processadas no Kafka topic `ana.processed.readings` e enviar para API NestJS via POST `/api/v1/weather/logs`.
 
@@ -59,7 +59,7 @@ Percentual total de derating considerando:
 KAFKA_BOOTSTRAP_SERVERS=kafka:9093
 KAFKA_TOPIC_RAW=ana.raw.readings
 KAFKA_TOPIC_PROCESSED=ana.processed.readings
-KAFKA_GROUP_ID=gdash-worker-group
+KAFKA_GROUP_ID=solar-monitor-worker-group
 
 # API NestJS
 API_URL=http://api:3000

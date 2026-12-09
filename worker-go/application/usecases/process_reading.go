@@ -4,9 +4,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"time"
-	"github.com/gdash/worker-go/application/services"
-	"github.com/gdash/worker-go/domain/entities"
-	"github.com/gdash/worker-go/domain/repositories"
+	"github.com/wilkernel/solar-weather-monitor/worker-go/application/services"
+	"github.com/wilkernel/solar-weather-monitor/worker-go/domain/entities"
+	"github.com/wilkernel/solar-weather-monitor/worker-go/domain/repositories"
 )
 
 // ProcessReadingUseCase orquestra o processamento de leituras
