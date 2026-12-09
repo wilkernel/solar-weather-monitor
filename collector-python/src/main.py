@@ -1,5 +1,5 @@
 """
-Ponto de entrada do collector OpenWeather.
+Ponto de entrada do collector Open-Meteo.
 """
 import os
 import sys
@@ -91,7 +91,7 @@ def main():
         signal.signal(signal.SIGTERM, signal_handler)
         
         logger.info(
-            "Collector OpenWeather iniciado",
+            "Collector Open-Meteo iniciado",
             extra={
                 "context": {
                     "interval_seconds": Config.COLLECT_INTERVAL_SECONDS,

@@ -23,7 +23,6 @@ cp .env.example .env
 
 Principais variáveis:
 
-- `OPENWEATHER_API_KEY`: Chave da API OpenWeather (obrigatória)
 - `LATITUDE`: Latitude da localização (padrão: -19.5186)
 - `LONGITUDE`: Longitude da localização (padrão: -42.6289)
 - `COLLECT_INTERVAL_SECONDS`: Intervalo de coleta em segundos (padrão: 3600)
@@ -114,10 +113,10 @@ pytest tests/unit/
 ### Executar testes de integração
 
 ```bash
-pytest tests/integration/ -m integration
+RUN_INTEGRATION=1 pytest tests/integration/ -m integration
 ```
 
-**Nota**: Testes de integração requerem Kafka rodando e `OPENWEATHER_API_KEY` configurada.
+**Nota**: os testes de integração exigem Kafka rodando e acesso à internet; sem `RUN_INTEGRATION=1` eles são ignorados.
 
 ### Com coverage
 
@@ -128,7 +127,7 @@ pytest --cov=src --cov-report=html
 ## Estrutura do Projeto
 
 ```
-colletor-python/
+collector-python/
 ├── src/
 │   ├── main.py                          # Ponto de entrada
 │   ├── domain/                          # Camada de domínio

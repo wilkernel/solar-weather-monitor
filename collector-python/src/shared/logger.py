@@ -16,7 +16,7 @@ class StructuredFormatter(logging.Formatter):
         log_data: Dict[str, Any] = {
             "timestamp": datetime.utcnow().isoformat() + "Z",
             "level": record.levelname,
-            "service": "collector-openweather",
+            "service": "collector-openmeteo",
             "message": record.getMessage(),
         }
         
